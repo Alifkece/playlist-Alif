@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aesthetic Playlist Musik</title>
+  <style>
+    * {margin:0; padding:0; box-sizing:border-box;}
+    body, html {height:100%; font-family: Arial, sans-serif; overflow-x:hidden; color:#fff;}
+
+    /* Background Video */
+    #bg-video {
+      position: fixed;
+      right: 0;
+      bottom: 0;
+      min-width: 100%;
+      min-height: 100%;
+      object-fit: cover;
+      z-index: -1;
+    }
+
+    /* Profile bulat video */
+    .profile-video {
+      width:120px;
+      height:120px;
+      border-radius:50%;
+      overflow:hidden;
+      margin:20px auto 10px;
+      border:3px solid #00f7ff;
+      box-shadow:0 0 20px #00f7ff;
+    }
+
+    .profile-video video {
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      border-radius:50%;
+      display:block;
+    }
+
+    .playlist-by {
+      text-align:center;
+      font-size:1.2em;
+      margin-bottom:20px;
+      color:#00f7ff;
+      text-shadow:0 0 12px #00f7ff;
+      font-weight:bold;
+    }
+
+    .container {
+      max-width:600px;
+      margin:0 auto;
+      padding:20px;
+      background:rgba(0,0,0,0.6);
+      border-radius:20px;
+      box-shadow:0 0 30px rgba(0,255,255,0.3);
+    }
+
+    .playlist {
+      margin-bottom:30px;
+      padding:15px;
+      background:rgba(255,255,255,0.05);
+      border-radius:15px;
+      box-shadow:0 0 15px rgba(0,255,255,0.2);
+    }
+
+    .playlist-header {
+      display:flex;
+      align-items:center;
+      margin-bottom:15px;
+    }
+
+    .playlist-header img {
+      width:50px;
+      height:50px;
+      border-radius:50%;
+      margin-right:10px;
+      border:2px solid #00f7ff;
+    }
+
+    .playlist-header h3 {
+      color:#00f7ff;
+      font-size:1.3em;
+      text-shadow:0 0 10px #00f7ff;
+    }
+
+    .track {
+      margin:8px 0;
+      padding:10px;
+      background:rgba(0,0,0,0.7);
+      border:1px solid #00f7ff;
+      border-radius:10px;
+      cursor:pointer;
+      transition:0.3s;
+      text-align:center;
+      font-weight:bold;
+      color:#00f7ff;
+      text-shadow:0 0 5px #00f7ff;
+    }
+
+    .track:hover {
+      background:#00f7ff;
+      color:#000;
+      box-shadow:0 0 20px #00f7ff;
+    }
+
+    /* Custom Music Player */
+    .player {
+      background:rgba(0,0,0,0.8);
+      border-radius:15px;
+      padding:15px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      box-shadow:0 0 20px #00f7ff;
+      position:relative;
+    }
+
+    .controls button {
+      background:none;
+      border:none;
+      color:#00f7ff;
+      font-size:22px;
+      cursor:pointer;
+      margin:0 5px;
+      transition:0.3s;
+    }
+    .controls button:hover {
+      color:#fff;
+      text-shadow:0 0 10px #00f7ff;
+    }
+
+    .progress {
+      flex:1;
+      height:6px;
+      background:rgba(255,255,255,0.2);
+      margin:0 10px;
+      border-radius:5px;
+      overflow:hidden;
+    }
+    .progress-bar {
+      height:100%;
+      width:0%;
+      background:#00f7ff;
+      box-shadow:0 0 10px #00f7ff;
+      transition:width 0.2s;
+    }
+
+    #track-title {
+      min-width:100px;
+      text-align:right;
+      font-size:0.9em;
+      color:#00f7ff;
+      text-shadow:0 0 5px #00f7ff;
+    }
+
+    .watermark {
+      text-align:center;
+      margin-top:20px;
+      color:#00f7ff;
+      text-shadow:0 0 10px #00f7ff;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background Video -->
+  <video autoplay muted loop id="bg-video">
+    <source src="https://files.catbox.moe/3bhtuh.mp4">
+  </video>
+
+  <!-- Profile Video Bulat -->
+  <div class="profile-video">
+    <video autoplay muted loop>
+      <source src="https://files.catbox.moe/llxmfe.mp4" type="video/mp4">
+    </video>
+  </div>
+
+  <!-- Playlist By -->
+  <div class="playlist-by">Playlist By Aliff</div>
+
+  <div class="container">
+    <!-- Playlist Hindia -->
+    <div class="playlist">
+      <div class="playlist-header">
+        <img src="https://files.catbox.moe/e3lls3.jpg" alt="hindia">
+        <h3>About me</h3>
+      </div>
+      <div class="track" data-src="https://files.catbox.moe/6vc5wb.mp3">Let down</div>
+      <div class="track" data-src="https://files.catbox.moe/6xk5sv.mp3">Whis you were here</div>
+      <div class="track" data-src="https://files.catbox.moe/xgljq2.mpeg">Wher we are</div>
+    </div>
+
+    <!-- Playlist Pamungkas -->
+    <div class="playlist">
+      <div class="playlist-header">
+        <img src="https://files.catbox.moe/j7x3cc.jpg" alt="pamungkas">
+        <h3>Baskara God</h3>
+      </div>
+      <div class="track" data-src="https://files.catbox.moe/6cfals.mp3">Evrything You Are</div>
+      <div class="track" data-src="https://files.catbox.moe/9y71iq.mp3">O tuan</div>
+      <div class="track" data-src="https://files.catbox.moe/1d4qye.mp3">Tarrot</div>
+    </div>
+
+    <!-- Playlist Nadin Amizah -->
+    <div class="playlist">
+      <div class="playlist-header">
+        <img src="https://files.catbox.moe/9pw7bn.jpg" alt="nadin">
+        <h3>Last child</h3>
+      </div>
+      <div class="track" data-src="https://files.catbox.moe/xc7pq7.mp3">Sekuat hatimu</div>
+      <div class="track" data-src="https://files.catbox.moe/8hunb0.mp3">Duka</div>
+      <div class="track" data-src="https://files.catbox.moe/wqb68r.m4a">Seluruh nafas ini</div>
+    </div>
+
+    <!-- Custom Player -->
+    <div class="player">
+      <div class="controls">
+        <button id="prev">⏮</button>
+        <button id="play">▶️</button>
+        <button id="next">⏭</button>
+      </div>
+      <div class="progress"><div class="progress-bar" id="progress-bar"></div></div>
+      <div id="track-title">-</div>
+    </div>
+  </div>
+
+  <div class="watermark">© Powered by Aliftzy</div>
+
+  <script>
+    const tracks = document.querySelectorAll('.track');
+    const playBtn = document.getElementById('play');
+    const prevBtn = document.getElementById('prev');
+    const nextBtn = document.getElementById('next');
+    const progressBar = document.getElementById('progress-bar');
+    const trackTitle = document.getElementById('track-title');
+
+    let currentIndex = 0;
+    let audio = new Audio();
+    let isPlaying = false;
+
+    function loadTrack(index) {
+      const track = tracks[index];
+      audio.src = track.dataset.src;
+      trackTitle.textContent = track.textContent;
+      audio.load();
+    }
+
+    function playTrack() {
+      audio.play();
+      isPlaying = true;
+      playBtn.textContent = '⏸';
+    }
+
+    function pauseTrack() {
+      audio.pause();
+      isPlaying = false;
+      playBtn.textContent = '▶️';
+    }
+
+    playBtn.addEventListener('click', () => {
+      if (isPlaying) pauseTrack();
+      else playTrack();
+    });
+
+    prevBtn.addEventListener('click', () => {
+      currentIndex = (currentIndex - 1 + tracks.length) % tracks.length;
+      loadTrack(currentIndex);
+      playTrack();
+    });
+
+    nextBtn.addEventListener('click', () => {
+      currentIndex = (currentIndex + 1) % tracks.length;
+      loadTrack(currentIndex);
+      playTrack();
+    });
+
+    tracks.forEach((track, index) => {
+      track.addEventListener('click', () => {
+        currentIndex = index;
+        loadTrack(index);
+        playTrack();
+      });
+    });
+
+    audio.addEventListener('timeupdate', () => {
+      const progress = (audio.currentTime / audio.duration) * 100;
+      progressBar.style.width = progress + '%';
+    });
+
+    loadTrack(currentIndex);
+  </script>
+</body>
+</html>
